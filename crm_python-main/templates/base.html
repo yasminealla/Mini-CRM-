@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Python</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='media/img/icon.ico') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <a href="https://www.ljbac.com/">
+                <img src="../static/media/img/head-logo-ljbac.png" alt="Logo LJBAC" title="La Jolie Boîte à Code">
+            </a>
+        </div>
+        <div class="menu">
+            <a href="{{ url_for('index') }}">
+                <img class="base_icon" alt="Accueil" src="../static/media/img/icone_accueil.svg" title="Accueil"></img>
+            </a>
+        {% if session['user_is_connected'] %}
+            <a href="{{ url_for('parameters') }}">
+                <img class="base_icon" alt="Paramètres" src="../static/media/img/icone_param.svg" title="Paramètres"></img>
+            </a>
+            <a href="{{ url_for('list_company') }}">
+                <img class="base_icon" alt="Mes entreprises" src="../static/media/img/icone_boites.svg" title="Mes entreprises"></img>
+            </a>
+            <a href="{{ url_for('disconnect')}}">
+                <img class="base_icon" alt="Se déconnecter" src="../static/media/img/icone_decon.svg" title="Se déconnecter"></img>
+            </a>
+        {% else %}
+            <a href="{{ url_for('login') }}">
+                <img class="base_icon" alt="Se connecter" src="../static/media/img/icone_con.svg" title="Se connecter"></img>
+            </a>
+        {% endif %}
+        </div>
+    </nav>
+    {% block base %}
+
+    {% endblock %}
+</body>
+</html>
